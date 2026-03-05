@@ -1,29 +1,29 @@
 /**
- * OOPSBannerApp UC4 Render OOPS as Banner using String Array and Loop
+ * OOPSBannerApp UC5 Render OOPS as Banner using Inline Array Initialization
  *
- * This use case improves upon UC3 by using a String array to store banner lines
- * and iterating through them with a for-each loop, eliminating hardcoded print
- * statements and improving modularity and reusability.
+ * This use case extends UC4 by defining and populating the String array in a more
+ * concise way at the time of declaration using String.join() method to create each
+ * line of the banner. This further enhances code readability and maintainability.
  *
  * @author Developer
- * @version 4
+ * @version 5.0
  */
 public class OOPSBannerApp {
     public static void main(String[] args) {
-        // 1. Define a String array with a size equal to the number of lines in the banner
-        String[] bannerLines = new String[7];
+        // Define String Array variable to hold the OOPS banner lines and populate it inline
+        // Each line represents a row in the banner for the letters O, O, P, S
+        String[] lines = {
+            String.join("", "   *** ", "   *** ", " ****** ", "  ***** "),
+            String.join("", " ** ** ", " ** ** ", " ** ** ", " ** ** "),
+            String.join("", " ** ** ", " ** ** ", " ** ** ", " ** "),
+            String.join("", " ** ** ", " ** ** ", " ****** ", "  ***** "),
+            String.join("", " ** ** ", " ** ** ", " ** ", "      ** "),
+            String.join("", " ** ** ", " ** ** ", " ** ", " ** ** "),
+            String.join("", "   *** ", "   *** ", " ** ", "  ***** ")
+        };
 
-        // 2. Populate each index of the array with the corresponding banner line using String.join()
-        bannerLines[0] = String.join("", "   *** ", "   *** ", " ****** ", "  ***** ");
-        bannerLines[1] = String.join("", " ** ** ", " ** ** ", " ** ** ", " ** ** ");
-        bannerLines[2] = String.join("", " ** ** ", " ** ** ", " ** ** ", " ** ");
-        bannerLines[3] = String.join("", " ** ** ", " ** ** ", " ****** ", "  ***** ");
-        bannerLines[4] = String.join("", " ** ** ", " ** ** ", " ** ", "      ** ");
-        bannerLines[5] = String.join("", " ** ** ", " ** ** ", " ** ", " ** ** ");
-        bannerLines[6] = String.join("", "   *** ", "   *** ", " ** ", "  ***** ");
-
-        // 3. Use a for-each loop to iterate through the array and print each line
-        for (String line : bannerLines) {
+        // Use a loop to print each line of the banner to create the visual effect
+        for (String line : lines) {
             System.out.println(line);
         }
     }
