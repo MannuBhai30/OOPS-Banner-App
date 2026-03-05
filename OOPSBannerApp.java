@@ -1,110 +1,75 @@
+import java.util.HashMap;
+
 /**
- * OOPSBannerApp UC7 Store Character Pattern in a Class
+ * OOPSBannerApp UC8 Use Map for Character Patterns and Render via Function
  *
- * This use case extends UC6 by implementing a CharacterPatternMap class to encapsulate
- * character-to-pattern mappings. The application retrieves and displays the "OOPS"
- * banner using these mappings. This approach enhances code organization and modularity.
+ * This use case extends UC7 by utilizing advanced Object-Oriented Programming concepts
+ * such as the Collections Framework to manage character patterns in a more flexible
+ * and efficient manner. The application retrieves and displays the "OOPS" banner
+ * using a HashMap thereby enhancing code organization and modularity.
  *
  * @author Developer
- * @version 7.0
+ * @version 8.0
  */
 public class OOPSBannerApp {
 
     /**
-     * Inner class for storing character-to-pattern mappings.
-     * Encapsulates a single character and its corresponding ASCII art pattern.
+     * Creates a HashMap containing ASCII art patterns for supported characters.
+     * @return a HashMap where keys are characters and values are String arrays
      */
-    static class CharacterPatternMap {
-        Character character;
-        String[] pattern;
-
-        // Constructor to initialize the character and its pattern
-        public CharacterPatternMap(Character character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        // Getter for the character
-        public Character getCharacter() {
-            return character;
-        }
-
-        // Getter for the pattern
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    /**
-     * Creates and initializes the CharacterPatternMap array.
-     * @return array of CharacterPatternMap objects containing character patterns.
-     */
-    public static CharacterPatternMap[] createCharacterPatternMaps() {
-        CharacterPatternMap[] charMaps = new CharacterPatternMap[4];
+    public static HashMap<Character, String[]> createCharacterMap() {
+        // Create a HashMap to store character patterns
+        HashMap<Character, String[]> charMap = new HashMap<>();
         
-        charMaps[0] = new CharacterPatternMap('O', new String[]{
+        charMap.put('O', new String[]{
             "   *** ", " ** ** ", " ** ** ", " ** ** ", " ** ** ", " ** ** ", "   *** "
         });
-        charMaps[1] = new CharacterPatternMap('P', new String[]{
+        charMap.put('P', new String[]{
             " ****** ", " ** ** ", " ** ** ", " ****** ", " ** ", " ** ", " ** "
         });
-        charMaps[2] = new CharacterPatternMap('S', new String[]{
+        charMap.put('S', new String[]{
             "  ***** ", " ** ** ", " ** ", "  ***** ", "      ** ", " ** ** ", "  ***** "
         });
-        // We add a space character pattern as a fallback/separator
-        charMaps[3] = new CharacterPatternMap(' ', new String[]{
+        charMap.put(' ', new String[]{
             "       ", "       ", "       ", "       ", "       ", "       ", "       "
         });
         
-        return charMaps;
+        return charMap;
     }
 
     /**
-     * Retrieves the ASCII pattern for a given character.
-     * @param ch the character to look up
-     * @param charMaps the array of CharacterPatternMap objects
-     * @return the pattern array for the given character, or space pattern if not found
+     * Displays a banner message using the provided character map.
+     * @param message the String message to display as a banner.
+     * @param charMap a HashMap containing character patterns.
      */
-    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] charMaps) {
-        for (CharacterPatternMap map : charMaps) {
-            if (map.getCharacter() == ch) {
-                return map.getPattern();
-            }
-        }
-        // If character isn't found, return the blank space pattern (index 3)
-        return charMaps[3].getPattern();
-    }
-
-    /**
-     * Prints a message as a banner using ASCII art patterns.
-     * @param message the message string to be displayed
-     * @param charMaps the array of available patterns
-     */
-    public static void printMessage(String message, CharacterPatternMap[] charMaps) {
-        // Loop through the 7 lines that make up the height of the banner
-        for (int i = 0; i < 7; i++) {
-            StringBuilder lineBuilder = new StringBuilder(); // Efficient string concatenation
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap) {
+        // Getting pattern height. Assuming all patterns have the same height.
+        int patternHeight = charMap.get('O').length;
+        
+        // Loop through each line of the pattern height and build the banner line by line
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
             
-            // For each line, append the corresponding slice of each letter in the message
             for (char ch : message.toCharArray()) {
-                String[] pattern = getCharacterPattern(ch, charMaps);
-                lineBuilder.append(pattern[i]);
+                // Retrieve the pattern from the map. If not found, default to a space.
+                String[] pattern = charMap.getOrDefault(ch, charMap.get(' '));
+                sb.append(pattern[line]).append(" "); // Adding space between characters
             }
-            System.out.println(lineBuilder.toString());
+            System.out.println(sb.toString());
         }
     }
 
     /**
-     * Main method - Entry point
+     * Main entry point of the application.
      */
     public static void main(String[] args) {
-        // Create CharacterPatternMap array
-        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
+        // Initialize the character map
+        HashMap<Character, String[]> charMap = createCharacterMap();
         
         // Define the message to be displayed
         String message = "OOPS";
         
-        // Print the banner message
-        printMessage(message, charMaps);
+        // Display the banner
+        displayBanner(message, charMap);
     }
 }
